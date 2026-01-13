@@ -1,0 +1,2108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduMaster Academy | Modern Learning Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --info: #1abc9c;
+            --dark: #34495e;
+            --light: #ecf0f1;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            
+            /* Light mode variables */
+            --bg-primary: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --text-primary: #2c3e50;
+            --text-secondary: #7f8c8d;
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --overlay: rgba(0, 0, 0, 0.7);
+        }
+
+        .dark-mode {
+            --primary: #34495e;
+            --secondary: #2980b9;
+            --accent: #c0392b;
+            --dark: #2c3e50;
+            --light: #bdc3c7;
+            
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e1e;
+            --text-primary: #ecf0f1;
+            --text-secondary: #95a5a6;
+            --card-bg: #2c3e50;
+            --border-color: #34495e;
+            --overlay: rgba(0, 0, 0, 0.85);
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--bg-secondary);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .logo i {
+            color: var(--secondary);
+        }
+
+        .logo span {
+            background: linear-gradient(45deg, var(--secondary), var(--info));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: 20px;
+        }
+
+        .toggle-container {
+            position: relative;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-checkbox {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--secondary), #2980b9);
+            transition: .4s;
+            border-radius: 34px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        .toggle-checkbox:checked + .toggle-slider {
+            background: linear-gradient(135deg, var(--dark), #34495e);
+        }
+
+        .toggle-checkbox:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 500;
+            transition: color 0.3s, transform 0.3s;
+            position: relative;
+            padding: 5px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(to right, var(--secondary), var(--info));
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .nav-links a.active:after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover:before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--secondary), #2980b9);
+            color: white;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success), #27ae60);
+            color: white;
+            box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning), #d35400);
+            color: white;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #2980b9, #21618c);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+        }
+
+        .mobile-menu {
+            display: none;
+            font-size: 24px;
+            cursor: pointer;
+            background: linear-gradient(135deg, var(--secondary), #2980b9);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(var(--overlay), var(--overlay)), 
+                        url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 120px 0;
+            text-align: center;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(52, 152, 219, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(46, 204, 113, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            animation: fadeIn 1.5s ease-in-out;
+            position: relative;
+            z-index: 2;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 span {
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--info), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 22px;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            line-height: 1.8;
+            font-weight: 300;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .academy-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--info), var(--secondary));
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 80px 0;
+            background: var(--bg-secondary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 40px 20px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .stat-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--secondary), var(--info));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-text {
+            color: var(--text-secondary);
+            font-size: 18px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+            transition: background-color 0.5s ease;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 70px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            color: var(--text-primary);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, var(--secondary), var(--info));
+        }
+
+        .section-title p {
+            color: var(--text-secondary);
+            max-width: 700px;
+            margin: 30px auto 0;
+            font-size: 18px;
+            line-height: 1.8;
+        }
+
+        /* Courses Grid */
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .course-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .course-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+            border-color: var(--secondary);
+        }
+
+        .course-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(to right, var(--secondary), var(--info));
+            z-index: 2;
+        }
+
+        .course-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .course-card:hover .course-img {
+            transform: scale(1.1);
+        }
+
+        .course-info {
+            padding: 25px;
+        }
+
+        .course-title {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .course-desc {
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .course-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .course-price {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+
+        .course-price span {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: normal;
+        }
+
+        /* Students Grid */
+        .students-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .student-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .student-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+        }
+
+        .student-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 3px solid var(--secondary);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .student-name {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .student-course {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .student-performance {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .performance-item {
+            text-align: center;
+        }
+
+        .performance-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--success);
+        }
+
+        .performance-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Teachers Grid */
+        .teachers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .teacher-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid var(--border-color);
+        }
+
+        .teacher-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+        }
+
+        .teacher-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .teacher-info {
+            padding: 25px;
+        }
+
+        .teacher-name {
+            font-size: 20px;
+            margin-bottom: 5px;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .teacher-subject {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .teacher-qualification {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .teacher-rating {
+            color: var(--warning);
+            font-size: 14px;
+        }
+
+        /* Dashboard */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .dashboard-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .dashboard-card h3 {
+            margin-bottom: 20px;
+            color: var(--text-primary);
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dashboard-card h3 i {
+            color: var(--secondary);
+        }
+
+        /* Announcements */
+        .announcements-list {
+            list-style: none;
+        }
+
+        .announcement-item {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .announcement-item:last-child {
+            border-bottom: none;
+        }
+
+        .announcement-date {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+
+        .announcement-text {
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        /* Calendar */
+        .calendar {
+            width: 100%;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .calendar-days {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .calendar-day {
+            text-align: center;
+            padding: 10px;
+            background: var(--bg-primary);
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .calendar-date {
+            text-align: center;
+            padding: 10px;
+            background: var(--bg-primary);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .calendar-date:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .calendar-date.event {
+            background: var(--success);
+            color: white;
+        }
+
+        .calendar-date.today {
+            background: var(--warning);
+            color: white;
+        }
+
+        /* Attendance */
+        .attendance-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .attendance-table th {
+            text-align: left;
+            padding: 12px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .attendance-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .status-present {
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .status-absent {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .status-late {
+            color: var(--warning);
+            font-weight: 600;
+        }
+
+        /* Fees Grid */
+        .fees-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .fee-card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+
+        .fee-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .fee-amount {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .fee-label {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .fee-status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .status-paid {
+            background: rgba(46, 204, 113, 0.1);
+            color: var(--success);
+        }
+
+        .status-pending {
+            background: rgba(243, 156, 18, 0.1);
+            color: var(--warning);
+        }
+
+        .status-overdue {
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--accent);
+        }
+
+        /* Exam Schedule */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .schedule-table th {
+            text-align: left;
+            padding: 12px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-weight: 600;
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .schedule-table td {
+            padding: 12px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .schedule-table tr:hover {
+            background: var(--bg-primary);
+        }
+
+        /* Contact */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            transition: transform 0.3s;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+        }
+
+        .contact-icon {
+            font-size: 28px;
+            color: var(--secondary);
+            background: rgba(52, 152, 219, 0.1);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover .contact-icon {
+            background: var(--secondary);
+            color: white;
+            transform: rotate(15deg);
+        }
+
+        .contact-details h3 {
+            margin-bottom: 10px;
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        .contact-form {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            background: var(--bg-primary);
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            color: var(--text-primary);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary) 0%, #1a252f 100%);
+            color: white;
+            padding: 80px 0 30px;
+        }
+
+        .dark-mode footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #1a252f 100%);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            font-size: 20px;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--secondary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(10px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 15px;
+        }
+
+        /* Page Styles */
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 46px;
+            }
+            
+            .hero p {
+                font-size: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                padding: 20px 0;
+            }
+
+            .nav-links {
+                margin: 25px 0;
+                flex-direction: column;
+                align-items: center;
+                display: none;
+                width: 100%;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links li {
+                margin: 12px 0;
+                width: 100%;
+                text-align: center;
+            }
+
+            .nav-links a {
+                display: block;
+                padding: 12px;
+                border-radius: 6px;
+            }
+
+            .mobile-menu {
+                display: block;
+                position: absolute;
+                top: 25px;
+                right: 25px;
+            }
+
+            .auth-buttons {
+                margin-top: 20px;
+                width: 100%;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 80px 0;
+            }
+
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 32px;
+            }
+
+            .dark-mode-toggle {
+                margin-right: 0;
+                margin-top: 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .courses-grid,
+            .students-grid,
+            .teachers-grid,
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 30px;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>EduMaster</span> Academy
+                </a>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link active" data-page="dashboard">
+                        <i class="fas fa-tachometer-alt"></i> Dashboard
+                    </a></li>
+                    <li><a href="#" class="nav-link" data-page="courses">
+                        <i class="fas fa-book"></i> Courses
+                    </a></li>
+                    <li><a href="#" class="nav-link" data-page="students">
+                        <i class="fas fa-users"></i> Students
+                    </a></li>
+                    <li><a href="#" class="nav-link" data-page="teachers">
+                        <i class="fas fa-chalkboard-teacher"></i> Teachers
+                    </a></li>
+                    <li><a href="#" class="nav-link" data-page="fees">
+                        <i class="fas fa-money-bill-wave"></i> Fees
+                    </a></li>
+                    <li><a href="#" class="nav-link" data-page="exams">
+                        <i class="fas fa-file-alt"></i> Exams
+                    </a></li>
+                </ul>
+                <div class="dark-mode-toggle">
+                    <div class="toggle-container">
+                        <input type="checkbox" id="darkModeToggle" class="toggle-checkbox">
+                        <label for="darkModeToggle" class="toggle-slider"></label>
+                    </div>
+                </div>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline">
+                        <i class="fas fa-user"></i> Login
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-user-plus"></i> Register
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="academy-badge">Excellence in Education Since 2005</div>
+                <h1>Welcome to <span>EduMaster Academy</span></h1>
+                <p>Empowering students with quality education, innovative learning methods, and personalized attention for academic excellence.</p>
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" style="padding: 15px 30px;">
+                        <i class="fas fa-play-circle"></i> Explore Courses
+                    </button>
+                    <button class="btn btn-outline" style="padding: 15px 30px;">
+                        <i class="fas fa-calendar-alt"></i> Schedule Visit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number">2,500+</div>
+                    <div class="stat-text">Active Students</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="stat-number">120+</div>
+                    <div class="stat-text">Expert Faculty</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="stat-number">98%</div>
+                    <div class="stat-text">Pass Rate</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <div class="stat-number">150+</div>
+                    <div class="stat-text">Awards Won</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Page -->
+    <section id="dashboard" class="page active">
+        <div class="container">
+            <div class="section-title">
+                <h2>Admin Dashboard</h2>
+                <p>Manage your academy efficiently with our comprehensive dashboard</p>
+            </div>
+            
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-bullhorn"></i> Announcements</h3>
+                    <ul class="announcements-list">
+                        <li class="announcement-item">
+                            <div class="announcement-date">Today, 10:00 AM</div>
+                            <div class="announcement-text">Mid-term examinations begin next week</div>
+                        </li>
+                        <li class="announcement-item">
+                            <div class="announcement-date">Yesterday, 3:00 PM</div>
+                            <div class="announcement-text">Parent-teacher meeting scheduled for Friday</div>
+                        </li>
+                        <li class="announcement-item">
+                            <div class="announcement-date">Oct 15, 2024</div>
+                            <div class="announcement-text">New science lab inauguration ceremony</div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-calendar-alt"></i> Academic Calendar</h3>
+                    <div class="calendar">
+                        <div class="calendar-header">
+                            <button class="btn btn-outline btn-sm"><i class="fas fa-chevron-left"></i></button>
+                            <span>November 2024</span>
+                            <button class="btn btn-outline btn-sm"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                        <div class="calendar-days">
+                            <div class="calendar-day">Mon</div>
+                            <div class="calendar-day">Tue</div>
+                            <div class="calendar-day">Wed</div>
+                            <div class="calendar-day">Thu</div>
+                            <div class="calendar-day">Fri</div>
+                            <div class="calendar-day">Sat</div>
+                            <div class="calendar-day">Sun</div>
+                        </div>
+                        <div class="calendar-dates">
+                            <!-- Calendar dates will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="dashboard-card">
+                    <h3><i class="fas fa-user-check"></i> Today's Attendance</h3>
+                    <table class="attendance-table">
+                        <thead>
+                            <tr>
+                                <th>Class</th>
+                                <th>Present</th>
+                                <th>Absent</th>
+                                <th>%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Grade 10-A</td>
+                                <td class="status-present">35</td>
+                                <td class="status-absent">2</td>
+                                <td>94.6%</td>
+                            </tr>
+                            <tr>
+                                <td>Grade 11-B</td>
+                                <td class="status-present">32</td>
+                                <td class="status-absent">1</td>
+                                <td>97.0%</td>
+                            </tr>
+                            <tr>
+                                <td>Grade 12-C</td>
+                                <td class="status-present">38</td>
+                                <td class="status-absent">0</td>
+                                <td>100%</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Page -->
+    <section id="courses" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Courses</h2>
+                <p>Comprehensive curriculum designed for academic excellence and skill development</p>
+            </div>
+            
+            <div class="courses-grid" id="courses-list">
+                <!-- Course cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Students Page -->
+    <section id="students" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Student Management</h2>
+                <p>Track student progress, attendance, and performance</p>
+            </div>
+            
+            <div class="students-grid" id="students-list">
+                <!-- Student cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Teachers Page -->
+    <section id="teachers" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Faculty Directory</h2>
+                <p>Meet our experienced and qualified teaching staff</p>
+            </div>
+            
+            <div class="teachers-grid" id="teachers-list">
+                <!-- Teacher cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Fees Page -->
+    <section id="fees" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Fee Management</h2>
+                <p>Track and manage student fee payments efficiently</p>
+            </div>
+            
+            <div class="fees-grid" id="fees-list">
+                <!-- Fee cards will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Exams Page -->
+    <section id="exams" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Exam Schedule</h2>
+                <p>Upcoming examinations and test schedules</p>
+            </div>
+            
+            <div class="dashboard-card">
+                <h3><i class="fas fa-calendar-check"></i> Examination Timetable</h3>
+                <table class="schedule-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Subject</th>
+                            <th>Class</th>
+                            <th>Time</th>
+                            <th>Room</th>
+                        </tr>
+                    </thead>
+                    <tbody id="exams-table">
+                        <!-- Exam schedule will be populated by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Page -->
+    <section id="contact" class="page">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Us</h2>
+                <p>Get in touch with our administration for any queries</p>
+            </div>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Academy Address</h3>
+                            <p>123 Education Street<br>Knowledge City, KC 10001</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Contact Numbers</h3>
+                            <p>+1 (555) 123-4567 (Office)<br>+1 (555) 987-6543 (Admissions)</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Email Address</h3>
+                            <p>info@edumaster.edu<br>admissions@edumaster.edu</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Office Hours</h3>
+                            <p>Monday - Friday: 8:00 AM - 5:00 PM<br>Saturday: 9:00 AM - 1:00 PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject" class="form-control" required>
+                                <option value="">Select a subject</option>
+                                <option value="admission">Admission Inquiry</option>
+                                <option value="fees">Fee Related</option>
+                                <option value="academic">Academic Query</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" class="form-control" required placeholder="Please provide details about your inquiry..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px; font-size: 18px;">
+                            <i class="fas fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>EduMaster Academy</h3>
+                    <p>Providing quality education with modern teaching methodologies and personalized attention since 2005.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-page="courses">Courses</a></li>
+                        <li><a href="#" data-page="students">Student Portal</a></li>
+                        <li><a href="#" data-page="teachers">Faculty</a></li>
+                        <li><a href="#" data-page="fees">Fee Structure</a></li>
+                        <li><a href="#" data-page="exams">Examination</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Academic Programs</h3>
+                    <ul class="footer-links">
+                        <li>Primary Education (1-5)</li>
+                        <li>Middle School (6-8)</li>
+                        <li>High School (9-10)</li>
+                        <li>Senior Secondary (11-12)</li>
+                        <li>Special Coaching Programs</li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to receive academic updates and announcements.</p>
+                    <div style="display: flex; margin-top: 20px;">
+                        <input type="email" placeholder="Your email address" style="flex: 1; padding: 12px; border: none; border-radius: 6px 0 0 6px; font-size: 14px; background: rgba(255, 255, 255, 0.1); color: white;">
+                        <button class="btn btn-primary" style="border-radius: 0 6px 6px 0; background: var(--secondary);">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2024 EduMaster Academy. All rights reserved. | Privacy Policy | Terms of Service</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample Data
+        const courses = [
+            {
+                id: 1,
+                title: "Mathematics Advanced",
+                description: "Comprehensive mathematics course covering algebra, calculus, and statistics with practical applications.",
+                duration: "10 Months",
+                students: 45,
+                price: 1200,
+                image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 2,
+                title: "Science Laboratory",
+                description: "Hands-on science experiments and theoretical concepts in physics, chemistry, and biology.",
+                duration: "12 Months",
+                students: 38,
+                price: 1500,
+                image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w-1350&q=80"
+            },
+            {
+                id: 3,
+                title: "English Literature",
+                description: "Advanced study of English literature, composition, and critical analysis techniques.",
+                duration: "8 Months",
+                students: 42,
+                price: 900,
+                image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 4,
+                title: "Computer Science",
+                description: "Programming fundamentals, web development, and computer applications for modern technology.",
+                duration: "9 Months",
+                students: 50,
+                price: 1300,
+                image: "https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 5,
+                title: "Physics Advanced",
+                description: "In-depth study of classical and modern physics with practical laboratory sessions.",
+                duration: "11 Months",
+                students: 35,
+                price: 1400,
+                image: "https://images.unsplash.com/photo-1532094349884-543bc11b234d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 6,
+                title: "Business Studies",
+                description: "Fundamentals of business management, economics, and entrepreneurship skills.",
+                duration: "10 Months",
+                students: 40,
+                price: 1100,
+                image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            }
+        ];
+
+        const students = [
+            {
+                id: 1,
+                name: "Sarah Johnson",
+                course: "Grade 11 - Science",
+                performance: 92,
+                attendance: 96,
+                image: "https://randomuser.me/api/portraits/women/32.jpg"
+            },
+            {
+                id: 2,
+                name: "Michael Chen",
+                course: "Grade 12 - Commerce",
+                performance: 88,
+                attendance: 94,
+                image: "https://randomuser.me/api/portraits/men/44.jpg"
+            },
+            {
+                id: 3,
+                name: "Emma Williams",
+                course: "Grade 10 - Arts",
+                performance: 95,
+                attendance: 98,
+                image: "https://randomuser.me/api/portraits/women/68.jpg"
+            },
+            {
+                id: 4,
+                name: "David Miller",
+                course: "Grade 11 - Computer Science",
+                performance: 90,
+                attendance: 92,
+                image: "https://randomuser.me/api/portraits/men/67.jpg"
+            },
+            {
+                id: 5,
+                name: "Priya Sharma",
+                course: "Grade 12 - Science",
+                performance: 96,
+                attendance: 97,
+                image: "https://randomuser.me/api/portraits/women/26.jpg"
+            },
+            {
+                id: 6,
+                name: "Alex Rodriguez",
+                course: "Grade 10 - Mathematics",
+                performance: 87,
+                attendance: 91,
+                image: "https://randomuser.me/api/portraits/men/33.jpg"
+            }
+        ];
+
+        const teachers = [
+            {
+                id: 1,
+                name: "Dr. Robert Wilson",
+                subject: "Mathematics",
+                qualification: "PhD in Mathematics, University of Cambridge",
+                rating: 4.9,
+                image: "https://images.unsplash.com/photo-1568602471122-7832951cc4c5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 2,
+                name: "Prof. Maria Garcia",
+                subject: "Physics",
+                qualification: "MSc in Physics, MIT",
+                rating: 4.8,
+                image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 3,
+                name: "Ms. Jennifer Lee",
+                subject: "English Literature",
+                qualification: "MA in English, Oxford University",
+                rating: 4.7,
+                image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 4,
+                name: "Dr. James Anderson",
+                subject: "Computer Science",
+                qualification: "PhD in Computer Science, Stanford",
+                rating: 4.9,
+                image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 5,
+                name: "Mrs. Sophia Martinez",
+                subject: "Chemistry",
+                qualification: "MSc in Chemistry, Harvard University",
+                rating: 4.8,
+                image: "https://randomuser.me/api/portraits/women/68.jpg"
+            },
+            {
+                id: 6,
+                name: "Mr. David Brown",
+                subject: "Business Studies",
+                qualification: "MBA, Wharton School",
+                rating: 4.7,
+                image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            }
+        ];
+
+        const fees = [
+            { id: 1, amount: 1200, label: "Tuition Fee", status: "paid" },
+            { id: 2, amount: 300, label: "Laboratory Fee", status: "pending" },
+            { id: 3, amount: 200, label: "Library Fee", status: "paid" },
+            { id: 4, amount: 150, label: "Sports Fee", status: "overdue" },
+            { id: 5, amount: 500, label: "Examination Fee", status: "pending" },
+            { id: 6, amount: 400, label: "Transportation Fee", status: "paid" }
+        ];
+
+        const exams = [
+            { date: "2024-11-15", subject: "Mathematics", class: "Grade 10-A", time: "9:00 AM - 12:00 PM", room: "Room 101" },
+            { date: "2024-11-16", subject: "Physics", class: "Grade 11-B", time: "10:00 AM - 1:00 PM", room: "Lab 201" },
+            { date: "2024-11-18", subject: "English", class: "Grade 12-C", time: "9:30 AM - 12:30 PM", room: "Room 102" },
+            { date: "2024-11-19", subject: "Chemistry", class: "Grade 10-B", time: "2:00 PM - 5:00 PM", room: "Lab 202" },
+            { date: "2024-11-20", subject: "Computer Science", class: "Grade 11-A", time: "9:00 AM - 12:00 PM", room: "Computer Lab" }
+        ];
+
+        // DOM Elements
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const coursesGrid = document.getElementById('courses-list');
+        const studentsGrid = document.getElementById('students-list');
+        const teachersGrid = document.getElementById('teachers-list');
+        const feesGrid = document.getElementById('fees-list');
+        const examsTable = document.getElementById('exams-table');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const navLinksContainer = document.querySelector('.nav-links');
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const calendarDates = document.querySelector('.calendar-dates');
+        const contactForm = document.getElementById('contactForm');
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Render data
+            renderCourses();
+            renderStudents();
+            renderTeachers();
+            renderFees();
+            renderExams();
+            generateCalendar();
+            
+            // Set up navigation
+            setupNavigation();
+            
+            // Set up mobile menu
+            setupMobileMenu();
+            
+            // Set up dark mode
+            setupDarkMode();
+            
+            // Set up forms
+            setupForms();
+        });
+
+        // Render courses
+        function renderCourses() {
+            coursesGrid.innerHTML = '';
+            courses.forEach(course => {
+                const courseCard = document.createElement('div');
+                courseCard.className = 'course-card';
+                courseCard.innerHTML = `
+                    <img src="${course.image}" alt="${course.title}" class="course-img">
+                    <div class="course-info">
+                        <h3 class="course-title">${course.title}</h3>
+                        <div class="course-meta">
+                            <span><i class="far fa-clock"></i> ${course.duration}</span>
+                            <span><i class="fas fa-users"></i> ${course.students} Students</span>
+                        </div>
+                        <p class="course-desc">${course.description}</p>
+                        <div class="course-footer">
+                            <div class="course-price">$${course.price} <span>/ course</span></div>
+                            <button class="btn btn-primary enroll-btn" data-id="${course.id}">
+                                <i class="fas fa-plus"></i> Enroll
+                            </button>
+                        </div>
+                    </div>
+                `;
+                coursesGrid.appendChild(courseCard);
+            });
+        }
+
+        // Render students
+        function renderStudents() {
+            studentsGrid.innerHTML = '';
+            students.forEach(student => {
+                const studentCard = document.createElement('div');
+                studentCard.className = 'student-card';
+                studentCard.innerHTML = `
+                    <img src="${student.image}" alt="${student.name}" class="student-img">
+                    <h3 class="student-name">${student.name}</h3>
+                    <div class="student-course">${student.course}</div>
+                    <div class="student-performance">
+                        <div class="performance-item">
+                            <div class="performance-value">${student.performance}%</div>
+                            <div class="performance-label">Performance</div>
+                        </div>
+                        <div class="performance-item">
+                            <div class="performance-value">${student.attendance}%</div>
+                            <div class="performance-label">Attendance</div>
+                        </div>
+                    </div>
+                `;
+                studentsGrid.appendChild(studentCard);
+            });
+        }
+
+        // Render teachers
+        function renderTeachers() {
+            teachersGrid.innerHTML = '';
+            teachers.forEach(teacher => {
+                const teacherCard = document.createElement('div');
+                teacherCard.className = 'teacher-card';
+                teacherCard.innerHTML = `
+                    <img src="${teacher.image}" alt="${teacher.name}" class="teacher-img">
+                    <div class="teacher-info">
+                        <h3 class="teacher-name">${teacher.name}</h3>
+                        <div class="teacher-subject">${teacher.subject}</div>
+                        <p class="teacher-qualification">${teacher.qualification}</p>
+                        <div class="teacher-rating">
+                            ${'<i class="fas fa-star"></i>'.repeat(Math.floor(teacher.rating))}
+                            ${teacher.rating % 1 ? '<i class="fas fa-star-half-alt"></i>' : ''}
+                            (${teacher.rating})
+                        </div>
+                    </div>
+                `;
+                teachersGrid.appendChild(teacherCard);
+            });
+        }
+
+        // Render fees
+        function renderFees() {
+            feesGrid.innerHTML = '';
+            fees.forEach(fee => {
+                const feeCard = document.createElement('div');
+                feeCard.className = 'fee-card';
+                feeCard.innerHTML = `
+                    <div class="fee-amount">$${fee.amount}</div>
+                    <div class="fee-label">${fee.label}</div>
+                    <span class="fee-status status-${fee.status}">
+                        ${fee.status.charAt(0).toUpperCase() + fee.status.slice(1)}
+                    </span>
+                `;
+                feesGrid.appendChild(feeCard);
+            });
+        }
+
+        // Render exams
+        function renderExams() {
+            examsTable.innerHTML = '';
+            exams.forEach(exam => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${exam.date}</td>
+                    <td>${exam.subject}</td>
+                    <td>${exam.class}</td>
+                    <td>${exam.time}</td>
+                    <td>${exam.room}</td>
+                `;
+                examsTable.appendChild(row);
+            });
+        }
+
+        // Generate calendar
+        function generateCalendar() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = now.getMonth();
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            
+            calendarDates.innerHTML = '';
+            
+            // Add empty cells for days before first day
+            for (let i = 0; i < firstDay.getDay(); i++) {
+                const emptyCell = document.createElement('div');
+                emptyCell.className = 'calendar-date';
+                calendarDates.appendChild(emptyCell);
+            }
+            
+            // Add days of the month
+            for (let day = 1; day <= lastDay.getDate(); day++) {
+                const dateCell = document.createElement('div');
+                dateCell.className = 'calendar-date';
+                dateCell.textContent = day;
+                
+                // Mark today
+                if (day === now.getDate() && month === now.getMonth()) {
+                    dateCell.classList.add('today');
+                }
+                
+                // Mark events (example: 15th and 20th)
+                if (day === 15 || day === 20) {
+                    dateCell.classList.add('event');
+                }
+                
+                calendarDates.appendChild(dateCell);
+            }
+        }
+
+        // Set up navigation
+        function setupNavigation() {
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetPage = this.getAttribute('data-page');
+                    
+                    // Update active nav link
+                    navLinks.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Show target page
+                    pages.forEach(page => page.classList.remove('active'));
+                    document.getElementById(targetPage).classList.add('active');
+                    
+                    // Close mobile menu if open
+                    if (navLinksContainer.classList.contains('active')) {
+                        navLinksContainer.classList.remove('active');
+                        mobileMenu.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                    
+                    // Scroll to top
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+
+            // Footer links navigation
+            document.querySelectorAll('.footer-links a[data-page]').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetPage = this.getAttribute('data-page');
+                    
+                    // Update active nav link
+                    navLinks.forEach(nav => {
+                        nav.classList.remove('active');
+                        if (nav.getAttribute('data-page') === targetPage) {
+                            nav.classList.add('active');
+                        }
+                    });
+                    
+                    // Show target page
+                    pages.forEach(page => page.classList.remove('active'));
+                    document.getElementById(targetPage).classList.add('active');
+                    
+                    // Scroll to top
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+        }
+
+        // Set up mobile menu
+        function setupMobileMenu() {
+            mobileMenu.addEventListener('click', function() {
+                navLinksContainer.classList.toggle('active');
+                this.innerHTML = navLinksContainer.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.navbar') && navLinksContainer.classList.contains('active')) {
+                    navLinksContainer.classList.remove('active');
+                    mobileMenu.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+        }
+
+        // Set up dark mode
+        function setupDarkMode() {
+            // Check for saved theme preference
+            const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)');
+            const savedTheme = localStorage.getItem('edumaster-theme');
+            
+            if (savedTheme === 'dark' || (!savedTheme && prefersDarkScheme.matches)) {
+                document.body.classList.add('dark-mode');
+                darkModeToggle.checked = true;
+            }
+            
+            // Toggle dark mode
+            darkModeToggle.addEventListener('change', function() {
+                document.body.classList.toggle('dark-mode', this.checked);
+                localStorage.setItem('edumaster-theme', this.checked ? 'dark' : 'light');
+            });
+        }
+
+        // Set up forms
+        function setupForms() {
+            // Contact form submission
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const submitBtn = this.querySelector('button[type="submit"]');
+                const originalText = submitBtn.innerHTML;
+                submitBtn.innerHTML = '<i class="fas fa-check"></i> Message Sent!';
+                submitBtn.disabled = true;
+                
+                setTimeout(() => {
+                    alert('Thank you for your message. Our team will respond within 24 hours.');
+                    this.reset();
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                }, 1500);
+            });
+
+            // Enroll button click
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('enroll-btn') || e.target.closest('.enroll-btn')) {
+                    const btn = e.target.closest('.enroll-btn');
+                    const courseId = parseInt(btn.getAttribute('data-id'));
+                    const course = courses.find(c => c.id === courseId);
+                    
+                    if (course) {
+                        alert(`Enrollment request submitted for ${course.title}.\nFee: $${course.price}\nOur admission team will contact you shortly.`);
+                    }
+                }
+            });
+        }
+
+        // Add scroll effect to header
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if (window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.2)';
+                if (document.body.classList.contains('dark-mode')) {
+                    header.style.background = 'rgba(44, 62, 80, 0.98)';
+                } else {
+                    header.style.background = 'rgba(255, 255, 255, 0.98)';
+                }
+                header.style.backdropFilter = 'blur(10px)';
+            } else {
+                header.style.boxShadow = 'var(--shadow)';
+                header.style.background = 'var(--bg-secondary)';
+                header.style.backdropFilter = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
